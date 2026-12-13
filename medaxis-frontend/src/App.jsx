@@ -8,7 +8,11 @@ const initialJobs = [
   { id: 5, title: 'Consultant – General Medicine (OPD)', org: 'Medanta – The Medicity', city: 'Gurugram', salary: '₹3L–4.5L/mo', tags: ['OPD', 'Diabetes', 'EMR'], match: 89, type: 'Full time', posted: '4 days ago', status: 'Active' },
   { id: 6, title: 'Attending Physician – Critical Care', org: 'Fortis Heart Institute', city: 'Gurugram', salary: '₹2.8L–3.6L/mo', tags: ['Ventilator', 'Central line'], match: 85, type: 'Full time', posted: '1 week ago', status: 'Active' },
   { id: 7, title: 'Resident Medical Officer – Internal Medicine', org: 'Apollo MedCare Hospitals', city: 'Delhi', salary: '₹75k–95k/mo', tags: ['Patient assessment', 'Ward rounds', 'BLS'], match: 91, type: 'Full time', posted: 'Today', status: 'Active' },
-  { id: 8, title: 'Clinical Fellow – Emergency Care', org: 'Apollo MedCare Hospitals', city: 'Gurugram', salary: '₹65k–85k/mo', tags: ['Emergency care', 'ACLS'], match: 87, type: 'Full time', posted: '2 days ago', status: 'Active' }
+  { id: 8, title: 'Clinical Fellow – Emergency Care', org: 'Apollo MedCare Hospitals', city: 'Gurugram', salary: '₹65k–85k/mo', tags: ['Emergency care', 'ACLS'], match: 87, type: 'Full time', posted: '2 days ago', status: 'Active' },
+  { id: 9, title: 'Staff Nurse – OT', org: 'Apollo MedCare Hospitals', city: 'Delhi', salary: '₹35k–50k/mo', tags: ['Operation theatre', 'Patient care'], match: 83, type: 'Full time', posted: '3 days ago', status: 'Active' },
+  { id: 10, title: 'ICU Nurse – Critical Care', org: 'Apollo MedCare Hospitals', city: 'Delhi', salary: '₹40k–58k/mo', tags: ['Critical care', 'ICU'], match: 85, type: 'Full time', posted: '1 day ago', status: 'Active' },
+  { id: 11, title: 'Consultant Radiologist – Cross-Sectional', org: 'Apollo MedCare Hospitals', city: 'Noida', salary: '₹2.2L–3L/mo', tags: ['Radiology', 'CT', 'MRI'], match: 90, type: 'Full time', posted: '5 days ago', status: 'Active' },
+  { id: 12, title: 'Anesthesia Registrar', org: 'Apollo MedCare Hospitals', city: 'Gurugram', salary: '₹90k–1.2L/mo', tags: ['Anesthesia', 'Critical care'], match: 88, type: 'Full time', posted: '2 weeks ago', status: 'Active' }
 ]
 
 const candidateNav = [
@@ -26,6 +30,23 @@ const adminNav = [
   ['Employer approvals', '/admin/employers', '▣'], ['Platform reports', '/admin/reports', '▥'], ['Audit log', '/admin/audit', '≡'],
   ['Settings', '/settings', '⚙'], ['Support', '/support', '?']
 ]
+const jobSpecialtiesByCategory = {
+  Doctor: [
+    'General Medicine / Internal Medicine', 'Cardiology', 'Neurology', 'Nephrology', 'Gastroenterology', 'Endocrinology', 'Pulmonology / Chest Medicine', 'Oncology / Medical Oncology', 'Hematology', 'Rheumatology', 'Dermatology', 'Psychiatry', 'Pediatrics / Neonatology', 'Emergency Medicine', 'Critical Care / ICU / Intensivist', 'Infectious Disease', 'Geriatric Medicine',
+    'General Surgery', 'Orthopedics / Ortho Surgery', 'Neurosurgery', 'Cardiothoracic Surgery / CTVS', 'Plastic Surgery', 'Urology', 'Vascular Surgery', 'Surgical Oncology', 'Pediatric Surgery', 'ENT / Otorhinolaryngology', 'Ophthalmology / Eye', 'Obstetrics & Gynecology / OBG', 'Anesthesiology', 'Radiology / Interventional Radiology', 'Pathology', 'Microbiology', 'Biochemistry', 'Forensic Medicine', 'Community Medicine / Preventive Medicine'
+  ],
+  'Nursing & Allied Health': [
+    'Staff Nurse / GNM / B.Sc Nursing', 'ICU Nurse / Critical Care Nurse', 'OT Nurse / Operation Theatre Nurse', 'Emergency Nurse', 'Pediatric Nurse', 'NICU Nurse', 'Dialysis Nurse', 'Home Care Nurse',
+    'Physiotherapist', 'Occupational Therapist', 'Speech Therapist', 'Dietitian / Nutritionist', 'Lab Technician / Medical Lab Technologist', 'X-Ray Technician / Radiographer / CT / MRI Technician', 'OT Technician', 'Dialysis Technician', 'ECG / EEG Technician', 'Optometrist', 'Audiologist', 'Respiratory Therapist', 'Paramedic / EMT', 'Phlebotomist'
+  ],
+  'Pharmacy, Dental & AYUSH': [
+    'Pharmacist / Retail Pharmacist / Clinical Pharmacist', 'Dentist / Dental Surgeon', 'Orthodontist', 'Implantologist', 'Ayurvedic Doctor / BAMS', 'Homeopathic Doctor / BHMS', 'Unani Doctor / BUMS', 'Chiropractor'
+  ],
+  'Hospital Management': [
+    'Hospital Administrator', 'Medical Superintendent', 'Quality Manager / NABH Coordinator', 'Medical Records Officer', 'Billing Executive / TPA Executive', 'Front Desk / Receptionist - Hospital', 'Medical Representative / MR'
+  ]
+}
+const jobCategories = Object.keys(jobSpecialtiesByCategory)
 const screenNames = Object.fromEntries([...candidateNav, ...employerNav, ...adminNav].map(([label, path]) => [path, label]))
 const demoCandidate = { name: 'Dr. Nikhil Gupta', email: 'nikhil@example.com', role: 'CANDIDATE', experience: 'Fresher', specialty: 'General Medicine', city: 'Noida, Delhi NCR', qualification: 'MBBS', phone: '+91 98765 43210', completion: 64 }
 const demoExperienced = { ...demoCandidate, name: 'Dr. Ananya Sharma', email: 'ananya@example.com', experience: 'Experienced', qualification: 'MD', completion: 86 }
@@ -47,6 +68,107 @@ const businessTypes = [
   ['Medical college', 'Teaching hospital, institute']
 ]
 const medicalStoreRoles = ['Registered pharmacist (B.Pharm)', 'Pharmacist – D.Pharm', 'Pharmacy assistant / salesman', 'Store / inventory manager', 'Billing / cashier', 'Delivery executive']
+const businessCategoryConfig = {
+  Hospital: {
+    organizationLabel: 'Facility type',
+    organizationOptions: ['General hospital', 'Multi-specialty hospital', 'Super-specialty hospital', 'Community hospital', 'Other'],
+    fields: [{ key: 'bedCapacity', label: 'Bed capacity', placeholder: 'e.g. 250 beds' }],
+    certifications: ['NABH', 'NABL', 'JCI', 'ISO 9001', 'Other'],
+    roles: ['Doctors / consultants', 'Nurses / technicians', 'Medical officers', 'Pharmacists', 'Allied health professionals', 'Administration']
+  },
+  "Doctor's practice": {
+    organizationLabel: 'Practice type',
+    organizationOptions: ['Solo practice', 'Group practice', 'Polyclinic', 'Day-care clinic', 'Other'],
+    fields: [{ key: 'practiceSpecialty', label: 'Practice specialty', placeholder: 'e.g. General medicine, cardiology' }, { key: 'medicalCouncil', label: 'Medical council registration', placeholder: 'Registration number (optional)' }],
+    certifications: ['Clinic registration', 'Medical council registration', 'NABH', 'Other'],
+    roles: ['Doctors / consultants', 'Nurses / technicians', 'Medical assistants', 'Reception / administration']
+  },
+  'Diagnostic lab': {
+    organizationLabel: 'Laboratory type',
+    organizationOptions: ['Pathology laboratory', 'Diagnostic laboratory', 'Reference laboratory', 'Hospital laboratory', 'Other'],
+    fields: [{ key: 'labSpecialties', label: 'Testing specialties', placeholder: 'e.g. Pathology, biochemistry, microbiology' }, { key: 'labAccreditation', label: 'Lab accreditation', type: 'select', options: ['Not accredited', 'NABL', 'CAP', 'Other'] }],
+    certifications: ['NABL', 'CAP', 'ISO 15189', 'Other'],
+    roles: ['Pathologists', 'Lab technicians', 'Phlebotomists', 'Lab managers', 'Medical officers', 'Administration']
+  },
+  'Imaging centre': {
+    organizationLabel: 'Imaging facility type',
+    organizationOptions: ['Standalone imaging centre', 'Hospital imaging department', 'Diagnostic imaging clinic', 'Other'],
+    fields: [{ key: 'imagingModalities', label: 'Imaging modalities', placeholder: 'e.g. X-ray, CT, MRI, ultrasound' }, { key: 'radiationLicense', label: 'Radiation / equipment authorization', placeholder: 'Authorization details (if applicable)' }],
+    certifications: ['AERB authorization', 'NABH', 'NABL', 'Other'],
+    roles: ['Radiologists', 'Radiographers', 'Imaging technicians', 'Medical physicists', 'Administration']
+  },
+  'IVF / fertility': {
+    organizationLabel: 'Fertility service type',
+    organizationOptions: ['Fertility clinic', 'IVF centre', 'Hospital fertility department', 'Other'],
+    fields: [{ key: 'fertilityServices', label: 'Services offered', placeholder: 'e.g. IVF, IUI, andrology' }, { key: 'clinicRegistration', label: 'Clinic registration details', placeholder: 'Registration details (if applicable)' }],
+    certifications: ['NABH', 'ISO 9001', 'Clinic registration', 'Other'],
+    roles: ['Fertility specialists', 'Embryologists', 'Nurses', 'Counsellors', 'Lab technicians', 'Administration']
+  },
+  'Medical store': {
+    organizationLabel: 'Store type',
+    organizationOptions: ['Retail', 'Wholesale', 'Retail + wholesale', 'Hospital pharmacy', 'Other'],
+    fields: [{ key: 'drugLicense', label: 'Drug licence no. (Form 20 / 21)', placeholder: 'Enter licence number' }, { key: 'pharmacistRegistration', label: 'Registered pharmacist details', placeholder: 'Name / registration number' }],
+    certifications: ['Drug licence (Form 20 & 21)', 'GST', 'Pharmacist registration', 'Other'],
+    roles: medicalStoreRoles,
+    documentHelp: 'Drug licence · pharmacist registration · GST (as applicable)'
+  },
+  'Pharma manufacturer': {
+    organizationLabel: 'Manufacturer type',
+    organizationOptions: ['Formulations', 'Active pharmaceutical ingredients', 'Biologics / vaccines', 'Contract manufacturing', 'Other'],
+    fields: [{ key: 'productCategories', label: 'Product categories', placeholder: 'e.g. APIs, formulations, biologics' }, { key: 'manufacturingLicense', label: 'Manufacturing licence details', placeholder: 'Licence details (as applicable)' }],
+    certifications: ['GMP', 'WHO-GMP', 'ISO 9001', 'Other'],
+    roles: ['Pharmacists', 'Quality assurance', 'Quality control', 'Production staff', 'Medical representatives', 'Regulatory affairs']
+  },
+  'Device / equipment': {
+    organizationLabel: 'Business activity',
+    organizationOptions: ['Manufacturer', 'Importer', 'Service provider', 'Equipment supplier', 'Other'],
+    fields: [{ key: 'deviceCategories', label: 'Device / equipment categories', placeholder: 'e.g. Diagnostic, surgical, implants' }, { key: 'deviceAuthorization', label: 'Device authorization details', placeholder: 'Authorization details (if applicable)' }],
+    certifications: ['ISO 13485', 'CDSCO registration', 'CE marking', 'Other'],
+    roles: ['Biomedical engineers', 'Clinical application specialists', 'Service engineers', 'Sales representatives', 'Regulatory affairs']
+  },
+  'Distributor / stockist': {
+    organizationLabel: 'Distribution type',
+    organizationOptions: ['Pharmaceuticals', 'Medical devices', 'Pharmaceuticals + devices', 'Regional stockist', 'Other'],
+    fields: [{ key: 'distributionTerritory', label: 'Distribution territory', placeholder: 'e.g. State / region served' }, { key: 'drugLicense', label: 'Drug licence details', placeholder: 'Licence details (if applicable)' }],
+    certifications: ['Drug licence', 'GST', 'Good distribution practice', 'Other'],
+    roles: ['Pharmacists', 'Warehouse / inventory staff', 'Sales representatives', 'Delivery staff', 'Administration']
+  },
+  'MR / pharma marketing': {
+    organizationLabel: 'Marketing business type',
+    organizationOptions: ['Pharmaceutical marketing', 'Medical representative agency', 'Contract sales organization', 'Other'],
+    fields: [{ key: 'therapeuticAreas', label: 'Therapeutic areas', placeholder: 'e.g. Cardiology, oncology, primary care' }, { key: 'territories', label: 'Operating territories', placeholder: 'e.g. North India, Delhi NCR' }],
+    certifications: ['Company registration', 'GST', 'Other'],
+    roles: ['Medical representatives', 'Area sales managers', 'Product managers', 'Medical affairs', 'Sales operations']
+  },
+  'Staffing / home-care': {
+    organizationLabel: 'Service type',
+    organizationOptions: ['Clinical staffing', 'Home healthcare', 'Locum staffing', 'Caregiver services', 'Other'],
+    fields: [{ key: 'staffingServices', label: 'Services provided', placeholder: 'e.g. Nursing, locum doctors, home care' }, { key: 'serviceAreas', label: 'Service areas', placeholder: 'Cities / regions served' }],
+    certifications: ['Business registration', 'Healthcare provider registration', 'GST', 'Other'],
+    roles: ['Doctors / consultants', 'Nurses / caregivers', 'Physiotherapists', 'Medical officers', 'Care coordinators', 'Recruiters']
+  },
+  'CRO / research': {
+    organizationLabel: 'Research organization type',
+    organizationOptions: ['Clinical research organization', 'Site management organization', 'Research site', 'Other'],
+    fields: [{ key: 'researchServices', label: 'Research services', placeholder: 'e.g. Clinical trials, data management, BA/BE' }, { key: 'researchSpecialties', label: 'Research specialties', placeholder: 'Therapeutic areas / study phases' }],
+    certifications: ['GCP', 'ISO 9001', 'IEC / IRB affiliation', 'Other'],
+    roles: ['Clinical research associates', 'Study coordinators', 'Principal investigators', 'Data managers', 'Regulatory affairs', 'Biostatisticians']
+  },
+  'Medical college': {
+    organizationLabel: 'Institution type',
+    organizationOptions: ['Medical college', 'Teaching hospital', 'Nursing college', 'Allied health institute', 'Other'],
+    fields: [{ key: 'universityAffiliation', label: 'University affiliation', placeholder: 'Affiliated university / board' }, { key: 'institutionRecognition', label: 'Institution recognition details', placeholder: 'Recognition details (if applicable)' }],
+    certifications: ['NMC recognition', 'NAAC', 'University affiliation', 'Other'],
+    roles: ['Faculty / professors', 'Doctors / consultants', 'Nurses / technicians', 'Researchers', 'Academic administration']
+  }
+}
+const defaultBusinessCategoryConfig = {
+  organizationLabel: 'Organization type',
+  organizationOptions: ['Other'],
+  fields: [],
+  certifications: ['Business registration', 'GST', 'Other'],
+  roles: ['Healthcare professionals', 'Administration']
+}
 const initialEmployerProfile = {
   businessCategory: 'Hospital',
   businessName: demoEmployer.name,
@@ -64,7 +186,19 @@ const initialEmployerProfile = {
   address: 'New Delhi, India',
   website: 'https://apollomedcare.example',
   description: 'A trusted team of clinicians working together to bring thoughtful, accessible, high-quality care to every patient.',
-  culture: 'We value compassionate patient care, multidisciplinary collaboration and continuous learning.'
+  culture: 'We value compassionate patient care, multidisciplinary collaboration and continuous learning.',
+  businessDetails: { Hospital: { organizationType: 'Multi-specialty hospital', bedCapacity: '1,000+', certifications: ['NABH'], hiringRoles: ['Doctors / consultants', 'Nurses / technicians', 'Medical officers'] } }
+}
+
+function BusinessCategoryFields({ category, values, onChange }) {
+  const config = businessCategoryConfig[category] || defaultBusinessCategoryConfig
+  const details = values || {}
+  return <>
+    <label>{config.organizationLabel}<select value={details.organizationType || ''} onChange={event => onChange('organizationType', event.target.value)}><option value="">Select type</option>{config.organizationOptions.map(option => <option key={option}>{option}</option>)}</select></label>
+    {config.fields.map(field => <label key={field.key}>{field.label}{field.type === 'select'
+      ? <select value={details[field.key] || ''} onChange={event => onChange(field.key, event.target.value)}><option value="">Select an option</option>{field.options.map(option => <option key={option}>{option}</option>)}</select>
+      : <input value={details[field.key] || ''} onChange={event => onChange(field.key, event.target.value)} placeholder={field.placeholder} />}</label>)}
+  </>
 }
 
 const initialApplications = [
@@ -73,11 +207,18 @@ const initialApplications = [
   { id: 'MA-2058', job: initialJobs[2].title, org: initialJobs[2].org, date: '08 Dec 2026', status: 'Submitted', step: 1 }
 ]
 const candidates = [
-  { name: 'Dr. Ananya Sharma', title: 'MD · General Medicine', exp: '8 years', score: '94%', status: 'Interview', color: 'mint' },
-  { name: 'Dr. Rahul Menon', title: 'MBBS · Emergency Medicine', exp: '5 years', score: '88%', status: 'Shortlisted', color: 'blue' },
-  { name: 'Dr. Sana Iqbal', title: 'MD · Internal Medicine', exp: '6 years', score: '86%', status: 'New', color: 'violet' },
-  { name: 'Dr. Karan Mehta', title: 'MBBS · Critical Care', exp: '4 years', score: '81%', status: 'New', color: 'peach' }
+  { name: 'Dr. Nikhil Gupta', title: 'MBBS (KGMU, 2025)', specialty: 'General Medicine', exp: '0 yrs · Fresher', location: 'Delhi', score: '82%', status: 'New', color: 'mint', verified: false, appliedFor: initialJobs[0].title, applied: '2h ago' },
+  { name: 'Dr. Ananya Sharma', title: 'MD General Medicine', specialty: 'Internal Medicine', exp: '6 yrs', location: 'Gurugram', score: '94%', status: 'Screening', color: 'blue', verified: true, appliedFor: initialJobs[6].title, applied: 'Yesterday' },
+  { name: 'Sr. Kavita Menon', title: 'B.Sc Nursing', specialty: 'Staff Nurse – OT', exp: '4 yrs', location: 'Delhi', score: '88%', status: 'Interview', color: 'peach', verified: true, appliedFor: initialJobs[8].title, applied: '3d ago' },
+  { name: 'Dr. Rohit Verma', title: 'MD Emergency Medicine', specialty: 'Emergency Medicine', exp: '5 yrs', location: 'Noida', score: '91%', status: 'New', color: 'mint', verified: true, appliedFor: initialJobs[7].title, applied: '4h ago' },
+  { name: 'Dr. Meera Iyer', title: 'MD Radiology', specialty: 'Radiology', exp: '7 yrs', location: 'Noida', score: '95%', status: 'Offer', color: 'blue', verified: true, appliedFor: initialJobs[10].title, applied: '5d ago' },
+  { name: 'Sr. Priya Nair', title: 'B.Sc Nursing', specialty: 'ICU Nurse – Critical Care', exp: '3 yrs', location: 'Delhi', score: '84%', status: 'Screening', color: 'violet', verified: true, appliedFor: initialJobs[9].title, applied: '1d ago' },
+  { name: 'Dr. Arjun Rao', title: 'MBBS', specialty: 'General Medicine', exp: '1 yr', location: 'Noida', score: '79%', status: 'Interview', color: 'peach', verified: true, appliedFor: initialJobs[0].title, applied: '6d ago' },
+  { name: 'Dr. Sneha Kapoor', title: 'MD Anesthesia', specialty: 'Anesthesiology', exp: '4 yrs', location: 'Gurugram', score: '92%', status: 'Hired', color: 'mint', verified: true, appliedFor: initialJobs[11].title, applied: '2w ago' },
+  { name: 'Dr. Imran Sheikh', title: 'MD Critical Care', specialty: 'Critical Care', exp: '5 yrs', location: 'Gurugram', score: '86%', status: 'Screening', color: 'blue', verified: false, appliedFor: initialJobs[7].title, applied: '2d ago' },
+  { name: 'Sr. Neha Bansal', title: 'GNM Nursing', specialty: 'ICU Nurse – Critical Care', exp: '2 yrs', location: 'Delhi', score: '71%', status: 'New', color: 'violet', verified: true, appliedFor: initialJobs[9].title, applied: '5h ago' }
 ]
+const applicantStages = ['New', 'Screening', 'Interview', 'Offer', 'Hired', 'Rejected']
 const adminUsers = [
   { name: 'Dr. Nikhil Gupta', email: 'nikhil@example.com', role: 'Candidate', status: 'Active' },
   { name: 'Apollo MedCare Hospitals', email: 'hr@apollomedcare.com', role: 'Employer', status: 'Active' },
@@ -109,12 +250,12 @@ function App() {
   const [notice, setNotice] = useState('')
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All')
-  const [selectedCandidate, setSelectedCandidate] = useState(candidates[0])
+  const [selectedCandidate, setSelectedCandidate] = useState(null)
   const [registerStep, setRegisterStep] = useState(1)
-  const [registerData, setRegisterData] = useState({ fullName: '', email: '', phone: '', city: '', role: 'DOCTOR', qualification: 'MBBS', specialty: 'General Medicine', experience: 'FRESHER', password: '', businessCategory: 'Hospital', businessName: '', organizationType: 'Retail + wholesale', staffCount: '4 – 10 staff', establishedYear: '', drugLicense: '', gstin: '', hiringContact: '', contactPhone: '', certifications: ['Drug licence (Form 20 & 21)'], hiringRoles: ['Registered pharmacist (B.Pharm)', 'Pharmacist – D.Pharm'], supportingDocument: '', businessConfirmed: false, businessDescription: '', businessAddress: '' })
+  const [registerData, setRegisterData] = useState({ fullName: '', email: '', phone: '', city: '', role: 'DOCTOR', qualification: 'MBBS', specialty: 'General Medicine', experience: 'FRESHER', password: '', businessCategory: 'Hospital', businessName: '', organizationType: 'Multi-specialty hospital', staffCount: '4 – 10 staff', establishedYear: '', gstin: '', hiringContact: '', contactPhone: '', certifications: [], hiringRoles: [], businessDetails: { Hospital: { organizationType: 'Multi-specialty hospital', bedCapacity: '', certifications: ['NABH'], hiringRoles: ['Doctors / consultants', 'Nurses / technicians'] } }, supportingDocument: '', businessConfirmed: false, businessDescription: '', businessAddress: '' })
   const [employerProfile, setEmployerProfile] = useState(initialEmployerProfile)
   const [postDraft, setPostDraft] = useState({ title: '', body: '' })
-  const [newJob, setNewJob] = useState({ title: '', specialty: '', city: '', salary: '', description: '' })
+  const [newJob, setNewJob] = useState({ title: '', category: '', specialty: '', city: '', salary: '', description: '' })
   const [jobFilters, setJobFilters] = useState({ query: '', location: 'Any location', specialty: 'All specialties', type: 'Any type' })
   const [settingsTab, setSettingsTab] = useState('Account')
   const [authRole, setAuthRole] = useState('candidate')
@@ -162,20 +303,23 @@ function App() {
     if (employer && registerStep === 2) { setRegisterStep(3); return }
     if (registerStep < (employer ? 4 : 3)) { setRegisterStep(step => step + 1); return }
     if (employer) {
+      const businessDetails = registerData.businessDetails || {}
+      const activeBusinessDetails = businessDetails[registerData.businessCategory] || {}
       const profile = {
         ...initialEmployerProfile,
         businessCategory: registerData.businessCategory,
         businessName: registerData.businessName || registerData.fullName || demoEmployer.name,
-        organizationType: registerData.organizationType,
+        organizationType: activeBusinessDetails.organizationType || '',
         staffCount: registerData.staffCount,
         establishedYear: registerData.establishedYear,
-        drugLicense: registerData.drugLicense,
+        drugLicense: activeBusinessDetails.drugLicense || '',
         gstin: registerData.gstin,
         hiringContact: registerData.hiringContact || registerData.fullName,
         contactPhone: registerData.contactPhone || registerData.phone,
         contactEmail: registerData.email,
-        certifications: registerData.certifications,
-        hiringRoles: registerData.hiringRoles,
+        certifications: activeBusinessDetails.certifications || [],
+        hiringRoles: activeBusinessDetails.hiringRoles || [],
+        businessDetails,
         supportingDocument: registerData.supportingDocument,
         address: registerData.businessAddress || registerData.city,
         description: registerData.businessDescription || initialEmployerProfile.description
@@ -193,8 +337,8 @@ function App() {
   const createJob = event => {
     event.preventDefault()
     if (!newJob.title.trim()) return notify('Add a job title to continue')
-    setJobs(current => [{ ...newJob, id: Date.now(), org: demoEmployer.name, city: newJob.city || 'Delhi', tags: ['Clinical role', newJob.specialty || 'Healthcare'], match: 78, type: 'Full time', posted: 'Just now', status: 'Active' }, ...current])
-    setNewJob({ title: '', specialty: '', city: '', salary: '', description: '' })
+    setJobs(current => [{ ...newJob, id: Date.now(), org: demoEmployer.name, city: newJob.city || 'Delhi', tags: [newJob.category, newJob.specialty].filter(Boolean), match: 78, type: 'Full time', posted: 'Just now', status: 'Active' }, ...current])
+    setNewJob({ title: '', category: '', specialty: '', city: '', salary: '', description: '' })
     goTo('/employer/jobs')
     notify('Job post published in demo')
   }
@@ -251,10 +395,16 @@ function RegisterScreen({ step, setStep, data, setData, onContinue, onNavigate }
   const steps = employer ? ['Account', 'Business details', 'Verify OTP', 'Done'] : ['Your details', 'Clinical background', 'Email verification']
   const total = steps.length
   const change = key => event => setData(current => ({ ...current, [key]: event.target.value }))
-  const toggleValue = key => value => setData(current => ({
+  const activeBusinessDetails = data.businessDetails?.[data.businessCategory] || {}
+  const updateBusinessDetail = (key, value) => setData(current => ({
     ...current,
-    [key]: current[key].includes(value) ? current[key].filter(item => item !== value) : [...current[key], value]
+    businessDetails: { ...current.businessDetails, [current.businessCategory]: { ...(current.businessDetails?.[current.businessCategory] || {}), [key]: value } }
   }))
+  const toggleBusinessDetail = key => value => {
+    const selected = activeBusinessDetails[key] || []
+    updateBusinessDetail(key, selected.includes(value) ? selected.filter(item => item !== value) : [...selected, value])
+  }
+  const categoryConfig = businessCategoryConfig[data.businessCategory] || defaultBusinessCategoryConfig
   const submit = event => {
     event.preventDefault()
     if (step === 3 && otp !== '482913') {
@@ -270,7 +420,7 @@ function RegisterScreen({ step, setStep, data, setData, onContinue, onNavigate }
   if (isEmployerDetails) {
     return <div className="employer-register-page">
       <header className="employer-register-header"><button onClick={() => onNavigate('/')}><Brand inverse /></button><span>Already registered? <button onClick={() => onNavigate('/login')}>Sign in</button></span></header>
-      <div className="employer-register-title"><h1>{heading}</h1><p>Retail chemist, wholesale stockist, hospital pharmacy — drug licence based hiring</p></div>
+      <div className="employer-register-title"><h1>{heading}</h1><p>Share the details relevant to your organization and the healthcare roles you hire for.</p></div>
       <form className="employer-register-card" onSubmit={submit}>
         <div className="employer-steps">{steps.map((label, index) => <div className={`employer-step ${step === index + 1 ? 'active' : ''} ${step > index + 1 ? 'complete' : ''}`} key={label}><span>{step > index + 1 ? '✓' : index + 1}</span><b>{label}</b></div>)}</div>
         <div className="employer-account-confirm"><b>✓</b><div><strong>Step 1 — Account created · role: Employer</strong><small>{data.email || 'owner@yourbusiness.example'} · {data.phone || '+91 98765 00000'} · {data.city || 'Your city'}</small></div></div>
@@ -278,20 +428,19 @@ function RegisterScreen({ step, setStep, data, setData, onContinue, onNavigate }
         <fieldset className="business-category-field"><legend>What kind of medical business do you run? <i>*</i> <small>hospital / lab / pharmacy · pharma / device / distribution · staffing / CRO</small></legend><div className="business-category-grid">{businessTypes.map(([name, description], index) => <button type="button" className={`business-category ${data.businessCategory === name ? 'selected' : ''}`} key={name} onClick={() => setData(current => ({ ...current, businessCategory: name }))}><span>{['♙', '⚕', '♟', '▧', '◉', '▣', '▱', '✚', '▰', '▥', '♧', '♜', '⌂'][index]}</span><span><b>{name}</b><small>{description}</small></span></button>)}</div></fieldset>
         <div className="business-form-grid">
           <label>{data.businessCategory === 'Medical store' ? 'Medical store name' : 'Business / organization name'} <i>*</i><input required value={data.businessName} onChange={change('businessName')} placeholder="e.g. Sharma Medical Store" /></label>
-          <label>Organisation type <i>*</i><select required value={data.organizationType} onChange={change('organizationType')}>{['Retail + wholesale', 'Retail', 'Wholesale', 'Single specialty', 'Multi-specialty hospital', 'Diagnostic centre', 'Clinic', 'Other'].map(option => <option key={option}>{option}</option>)}</select></label>
-          <label>Counter staff <i>*</i><select required value={data.staffCount} onChange={change('staffCount')}>{['1 – 3 staff', '4 – 10 staff', '11 – 25 staff', '26 – 50 staff', '51 – 200 staff', '201 – 1,000 staff', '1,000+ staff'].map(option => <option key={option}>{option}</option>)}</select></label>
+          <BusinessCategoryFields category={data.businessCategory} values={activeBusinessDetails} onChange={updateBusinessDetail} />
+          <label>Organization size<select value={data.staffCount} onChange={change('staffCount')}>{['1 – 3 staff', '4 – 10 staff', '11 – 25 staff', '26 – 50 staff', '51 – 200 staff', '201 – 1,000 staff', '1,000+ staff', '1,000–5,000 employees', '5,000+ employees'].map(option => <option key={option}>{option}</option>)}</select></label>
           <label>Year established<input inputMode="numeric" maxLength="4" value={data.establishedYear} onChange={change('establishedYear')} placeholder="e.g. 2011" /></label>
-          <label>Drug licence no. (Form 20 / 21) <i>*</i><input required value={data.drugLicense} onChange={change('drugLicense')} placeholder="Enter licence number" /></label>
           <label>GSTIN<input value={data.gstin} onChange={change('gstin')} placeholder="15-character GSTIN (optional)" /></label>
           <label>Hiring contact person <i>*</i><input required value={data.hiringContact} onChange={change('hiringContact')} placeholder="Name · designation" /></label>
           <label>Contact phone<input value={data.contactPhone || data.phone} onChange={change('contactPhone')} placeholder="+91 98765 00000" /></label>
           <label className="business-wide">Business address <i>*</i><input required value={data.businessAddress || data.city} onChange={change('businessAddress')} placeholder="City, state, postal code" /></label>
           <label className="business-wide">About your organization<textarea rows="2" value={data.businessDescription} onChange={change('businessDescription')} placeholder="A short introduction to your organization and the care you provide" /></label>
         </div>
-        <div className="business-chip-section"><b>Certification / accreditation <i>*</i></b><small>Select all that apply.</small><div className="business-chip-list">{['Drug licence (Form 20 & 21)', 'GST', 'ISO 9001', 'NABH', 'NABL', 'Not available yet'].map(item => <button type="button" key={item} className={`business-chip ${data.certifications.includes(item) ? 'selected' : ''}`} onClick={toggleValue('certifications')}>{item}</button>)}</div></div>
-        <div className="business-chip-section"><b>Roles you hire for <i>*</i> <small>(select all that apply)</small></b><div className="business-chip-list">{(data.businessCategory === 'Medical store' ? medicalStoreRoles : ['Doctors / consultants', 'Nurses / technicians', 'Medical officers', 'Pharmacists', 'Allied health professionals', 'Administration']).map(item => <button type="button" key={item} className={`business-chip ${data.hiringRoles.includes(item) ? 'selected' : ''}`} onClick={toggleValue('hiringRoles')}>{item}</button>)}</div></div>
-        <label className="business-upload"><span>⇧</span><span><b>Supporting document</b><small>{data.businessCategory === 'Medical store' ? 'Drug licence (Form 20 & 21) · GST · pharmacist registration — optional' : 'Business registration · accreditation · hiring authorization — optional'}</small></span><strong>{data.supportingDocument ? 'ADDED' : 'OPTIONAL'}</strong><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={event => setData(current => ({ ...current, supportingDocument: event.target.files?.[0]?.name || '' }))} />{data.supportingDocument && <small className="business-file-name">{data.supportingDocument}</small>}</label>
-        <label className="business-confirm"><input type="checkbox" required checked={data.businessConfirmed} onChange={event => setData(current => ({ ...current, businessConfirmed: event.target.checked }))} /><span>I confirm these details match our licence and certification records.</span></label>
+        <div className="business-chip-section"><b>Certifications / accreditation</b><small>Select any that apply to your organization.</small><div className="business-chip-list">{categoryConfig.certifications.map(item => <button type="button" key={item} className={`business-chip ${(activeBusinessDetails.certifications || []).includes(item) ? 'selected' : ''}`} onClick={toggleBusinessDetail('certifications')}>{item}</button>)}</div></div>
+        <div className="business-chip-section"><b>Roles you hire for <small>(select all that apply)</small></b><div className="business-chip-list">{categoryConfig.roles.map(item => <button type="button" key={item} className={`business-chip ${(activeBusinessDetails.hiringRoles || []).includes(item) ? 'selected' : ''}`} onClick={toggleBusinessDetail('hiringRoles')}>{item}</button>)}</div></div>
+        <label className="business-upload"><span>⇧</span><span><b>Supporting document</b><small>{categoryConfig.documentHelp || 'Business registration · relevant licences · accreditation (if applicable)'}</small></span><strong>{data.supportingDocument ? 'ADDED' : 'OPTIONAL'}</strong><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={event => setData(current => ({ ...current, supportingDocument: event.target.files?.[0]?.name || '' }))} />{data.supportingDocument && <small className="business-file-name">{data.supportingDocument}</small>}</label>
+        <label className="business-confirm"><input type="checkbox" required checked={data.businessConfirmed} onChange={event => setData(current => ({ ...current, businessConfirmed: event.target.checked }))} /><span>I confirm the details I provided are accurate and apply to this organization.</span></label>
         <div className="business-form-actions"><button type="button" className="button button-outline" onClick={() => setStep(1)}>Back</button><button type="submit" className="button button-primary">➜ &nbsp; Send OTP</button></div>
       </form>
     </div>
@@ -325,7 +474,7 @@ function Screen({ path, user, jobs, setJobs, filteredJobs, jobFilters, setJobFil
   if (path === '/support') return <SupportScreen sent={supportSent} setSent={setSupportSent} />
   if (path === '/employer') return <EmployerDashboard jobs={jobs.filter(job => job.org === demoEmployer.name)} applicants={candidates.length} onNavigate={onNavigate} />
   if (path === '/employer/jobs') return <ManageJobs jobs={jobs.filter(job => job.org === demoEmployer.name)} onNavigate={onNavigate} setJobs={setJobs} notify={notify} />
-  if (path === '/employer/applicants') return <ApplicantsScreen selected={selectedCandidate} setSelected={setSelectedCandidate} notify={notify} />
+  if (path === '/employer/applicants') return <ApplicantsScreen jobs={jobs.filter(job => job.org === demoEmployer.name)} selected={selectedCandidate} setSelected={setSelectedCandidate} notify={notify} />
   if (path === '/employer/offers') return <OffersScreen notify={notify} />
   if (path === '/employer/post-job') return <PostJobScreen data={newJob} setData={setNewJob} onSubmit={createJob} />
   if (path === '/employer/company') return <CompanyScreen profile={employerProfile} setProfile={setEmployerProfile} notify={notify} />
@@ -352,7 +501,9 @@ function DemoJobsTable({ jobs, onApply, applied = [] }) { return <div className=
 
 function CandidateDashboard({ user, jobs, applications, onNavigate }) {
   const recommended = [...jobs].sort((a, b) => b.match - a.match).slice(0, 3)
-  return <><PageHeading eyebrow={`GOOD MORNING, ${user.name.split(' ')[1]?.toUpperCase() || 'CLINICIAN'} ✦`} title="Your next chapter is taking shape." description="A quick look at your career journey and what could come next." action={<Button kind="outline" onClick={() => onNavigate('/profile')}>Edit my profile ↗</Button>} /><div className="stats-grid four"><Stat label="Profile strength" value={`${user.completion || 64}%`} change="12% this month" /><Stat label="Applications" value={applications.length} change="2 this week" tone="blue" /><Stat label="Shortlisted" value="4" change="1 new" tone="purple" /><Stat label="Profile views" value={user.experience === 'Experienced' ? '148' : '36'} change="18% this week" tone="peach" /></div><div className="dashboard-columns"><div className="main-column"><Panel title="Recommended for you" action={<button className="text-button" onClick={() => onNavigate('/jobs')}>See all roles →</button>}><div className="recommended-list">{recommended.map(job => <article className="recommended-job" key={job.id}><div className="job-card-top"><span className="hospital-logo">{job.org[0]}</span><Badge>{job.match}% match</Badge></div><h3>{job.title}</h3><p>{job.org} · {job.city}</p><div className="tag-row">{job.tags.map(tag => <span className="skill-tag" key={tag}>{tag}</span>)}</div><div className="recommended-foot"><b>{job.salary}</b><button onClick={() => onNavigate('/jobs')}>View role →</button></div></article>)}</div></Panel><Panel title="Your recent applications" action={<button className="text-button" onClick={() => onNavigate('/applications')}>View all →</button>}><div className="application-mini-list">{applications.slice(0, 3).map(item => <div className="application-mini" key={item.id}><span className="hospital-logo">{item.org[0]}</span><div><b>{item.job}</b><small>{item.org} · Applied {item.date}</small></div><Badge tone={item.status === 'Interview' ? 'blue' : 'mint'}>{item.status}</Badge></div>)}</div></Panel></div><aside className="right-column"><Panel title="Profile strength"><div className="profile-strength"><div className="strength-ring"><b>{user.completion || 64}%</b></div><div><b>Your profile is looking good</b><p>A few details can help you stand out to employers.</p></div></div><Progress value={user.completion || 64} /><button className="button button-soft button-block" onClick={() => onNavigate('/profile')}>Complete my profile →</button></Panel><Panel title="Your next steps"><div className="next-step"><span>01</span><div><b>Add your medical registration</b><small>Help employers verify your credentials</small></div><button onClick={() => onNavigate('/verification')}>→</button></div><div className="next-step"><span>02</span><div><b>Build your clinical resume</b><small>Create a tailored ATS-ready CV</small></div><button onClick={() => onNavigate('/resume')}>→</button></div></Panel><div className="dark-promo"><span>✦ CAREER TOOLKIT</span><h3>Your experience,<br />beautifully told.</h3><p>Turn your clinical profile into a resume that feels like you.</p><button onClick={() => onNavigate('/resume')}>Open resume builder →</button></div></aside></div></>
+  const hour = new Date().getHours()
+  const greeting = hour < 12 ? 'GOOD MORNING' : hour < 17 ? 'GOOD AFTERNOON' : 'GOOD EVENING'
+  return <><PageHeading eyebrow={`${greeting}, ${user.name.split(' ')[1]?.toUpperCase() || 'CLINICIAN'} ✦`} title="Your next chapter is taking shape." description="A quick look at your career journey and what could come next." action={<Button kind="outline" onClick={() => onNavigate('/profile')}>Edit my profile ↗</Button>} /><div className="stats-grid four"><Stat label="Profile strength" value={`${user.completion || 64}%`} change="12% this month" /><Stat label="Applications" value={applications.length} change="2 this week" tone="blue" /><Stat label="Shortlisted" value="4" change="1 new" tone="purple" /><Stat label="Profile views" value={user.experience === 'Experienced' ? '148' : '36'} change="18% this week" tone="peach" /></div><div className="dashboard-columns"><div className="main-column"><Panel title="Recommended for you" action={<button className="text-button" onClick={() => onNavigate('/jobs')}>See all roles →</button>}><div className="recommended-list">{recommended.map(job => <article className="recommended-job" key={job.id}><div className="job-card-top"><span className="hospital-logo">{job.org[0]}</span><Badge>{job.match}% match</Badge></div><h3>{job.title}</h3><p>{job.org} · {job.city}</p><div className="tag-row">{job.tags.map(tag => <span className="skill-tag" key={tag}>{tag}</span>)}</div><div className="recommended-foot"><b>{job.salary}</b><button onClick={() => onNavigate('/jobs')}>View role →</button></div></article>)}</div></Panel><Panel title="Your recent applications" action={<button className="text-button" onClick={() => onNavigate('/applications')}>View all →</button>}><div className="application-mini-list">{applications.slice(0, 3).map(item => <div className="application-mini" key={item.id}><span className="hospital-logo">{item.org[0]}</span><div><b>{item.job}</b><small>{item.org} · Applied {item.date}</small></div><Badge tone={item.status === 'Interview' ? 'blue' : 'mint'}>{item.status}</Badge></div>)}</div></Panel></div><aside className="right-column"><Panel title="Profile strength"><div className="profile-strength"><div className="strength-ring"><b>{user.completion || 64}%</b></div><div><b>Your profile is looking good</b><p>A few details can help you stand out to employers.</p></div></div><Progress value={user.completion || 64} /><button className="button button-soft button-block" onClick={() => onNavigate('/profile')}>Complete my profile →</button></Panel><Panel title="Your next steps"><div className="next-step"><span>01</span><div><b>Add your medical registration</b><small>Help employers verify your credentials</small></div><button onClick={() => onNavigate('/verification')}>→</button></div><div className="next-step"><span>02</span><div><b>Build your clinical resume</b><small>Create a tailored ATS-ready CV</small></div><button onClick={() => onNavigate('/resume')}>→</button></div></Panel><div className="dark-promo"><span>✦ CAREER TOOLKIT</span><h3>Your experience,<br />beautifully told.</h3><p>Turn your clinical profile into a resume that feels like you.</p><button onClick={() => onNavigate('/resume')}>Open resume builder →</button></div></aside></div></>
 }
 
 function FindJobs({ jobs, filters, setFilters, onApply, applications }) {
@@ -368,8 +519,67 @@ function ApplicationsScreen({ applications, tab, setTab, onCancel }) {
 
 function ProfileScreen({ user, notify }) {
   const [values, setValues] = useState({ name: user.name, specialty: user.specialty || 'General Medicine', qualification: user.qualification || 'MBBS', city: user.city || 'Delhi NCR', registration: 'UPMC/2019/4821', summary: 'Compassionate clinician focused on thoughtful, evidence-based care. Experienced in patient assessment, ward rounds and multidisciplinary collaboration.' })
+  const [experiences, setExperiences] = useState([{
+    id: 'initial-training',
+    role: `${user.qualification || 'MBBS'} · ${user.specialty || 'General Medicine'}`,
+    organization: 'Clinical training',
+    location: user.city || 'Delhi NCR',
+    startDate: '2022',
+    endDate: '',
+    current: true,
+    description: 'Patient assessment, care coordination, clinical documentation and ward rounds.'
+  }])
+  const [experienceFormOpen, setExperienceFormOpen] = useState(false)
+  const [experienceDraft, setExperienceDraft] = useState({ role: '', organization: '', location: '', startDate: '', endDate: '', current: false, description: '' })
+  const [skills, setSkills] = useState(['Patient assessment', 'BLS', 'EMR charting', 'Ward rounds', 'Care coordination'])
+  const [skillDraft, setSkillDraft] = useState('')
+  const [skillFormOpen, setSkillFormOpen] = useState(false)
   const change = key => event => setValues(current => ({ ...current, [key]: event.target.value }))
-  return <><PageHeading eyebrow="YOUR PROFESSIONAL IDENTITY" title="My profile." description="A living profile of your clinical experience, credentials and goals." action={<Button onClick={() => notify('Profile changes saved')}>Save changes ✓</Button>} /><div className="profile-layout"><div className="profile-main"><section className="profile-cover"><div className="cover-pattern">✳</div><Avatar name={values.name} size="avatar-large" /><div><Badge>● Profile visible to verified employers</Badge><h2>{values.name}</h2><p>{user.qualification || 'MBBS'} · {values.specialty} · {user.experience || 'Fresher'}</p><span>⌖ {values.city}</span></div><Button kind="outline" onClick={() => notify('Profile link copied')}>↗ Share profile</Button></section><Panel title="About me" action={<button className="text-button" onClick={() => notify('Edit mode enabled')}>Edit</button>}><label className="field-label">Professional summary<textarea rows="4" value={values.summary} onChange={change('summary')} /></label></Panel><Panel title="Clinical background" action={<button className="text-button" onClick={() => notify('Experience entry added')}>＋ Add experience</button>}><div className="profile-entry"><span className="hospital-logo">✚</span><div><b>{values.qualification} · {values.specialty}</b><small>Clinical training · 2022 – Present</small><p>Patient assessment, care coordination, clinical documentation and ward rounds.</p></div></div></Panel><Panel title="Skills & expertise"><div className="tag-row">{['Patient assessment', 'BLS', 'EMR charting', 'Ward rounds', 'Care coordination'].map(tag => <span className="skill-tag" key={tag}>{tag} <button onClick={event => event.currentTarget.parentElement.remove()}>×</button></span>)}<button className="add-skill" onClick={() => notify('Add a skill to your profile')}>＋ Add skill</button></div></Panel></div><aside className="profile-side"><Panel title="Profile strength"><div className="strength-ring"><b>{user.completion || 64}%</b></div><p className="muted">You’re off to a good start. A few more details will help you stand out.</p><Progress value={user.completion || 64} /><div className="checklist-item done">✓ Add a professional photo</div><div className="checklist-item done">✓ Add your education</div><div className="checklist-item">○ Add your medical registration</div></Panel><Panel title="Credentials"><div className="credential-mini"><b>{values.registration}</b><small>Medical council registration</small><Badge tone="gold">Under review</Badge></div><button className="text-button" onClick={() => notify('Opening verification documents')}>Manage credentials →</button></Panel></aside></div></>
+  const updateExperience = key => event => setExperienceDraft(current => ({ ...current, [key]: event.target.type === 'checkbox' ? event.target.checked : event.target.value }))
+  const saveExperience = event => {
+    event.preventDefault()
+    setExperiences(current => [{ ...experienceDraft, id: `${Date.now()}` }, ...current])
+    setExperienceDraft({ role: '', organization: '', location: '', startDate: '', endDate: '', current: false, description: '' })
+    setExperienceFormOpen(false)
+    notify('Experience added to your profile')
+  }
+  const addSkill = event => {
+    event?.preventDefault()
+    const skill = skillDraft.trim()
+    if (!skill) return
+    if (skills.some(item => item.toLowerCase() === skill.toLowerCase())) {
+      notify('That skill is already on your profile')
+      return
+    }
+    setSkills(current => [...current, skill])
+    setSkillDraft('')
+    setSkillFormOpen(false)
+  }
+  return <>
+    <PageHeading eyebrow="YOUR PROFESSIONAL IDENTITY" title="My profile." description="A living profile of your clinical experience, credentials and goals." action={<Button onClick={() => notify('Profile changes saved')}>Save changes ✓</Button>} />
+    <div className="profile-layout"><div className="profile-main">
+      <section className="profile-cover"><div className="cover-pattern">✳</div><Avatar name={values.name} size="avatar-large" /><div><Badge>● Profile visible to verified employers</Badge><h2>{values.name}</h2><p>{user.qualification || 'MBBS'} · {values.specialty} · {user.experience || 'Fresher'}</p><span>⌖ {values.city}</span></div><Button kind="outline" onClick={() => notify('Profile link copied')}>↗ Share profile</Button></section>
+      <Panel title="About me" action={<button type="button" className="text-button" onClick={() => notify('Edit mode enabled')}>Edit</button>}><label className="field-label">Professional summary<textarea rows="4" value={values.summary} onChange={change('summary')} /></label></Panel>
+      <Panel title="Clinical background" action={<button type="button" className="text-button" onClick={() => setExperienceFormOpen(open => !open)}>{experienceFormOpen ? 'Cancel' : '＋ Add experience'}</button>}>
+        {experienceFormOpen && <form className="profile-entry-form" onSubmit={saveExperience}>
+          <div className="form-grid">
+            <label>Job title / clinical role<input required value={experienceDraft.role} onChange={updateExperience('role')} placeholder="e.g. Resident Medical Officer" /></label>
+            <label>Hospital / organization<input required value={experienceDraft.organization} onChange={updateExperience('organization')} placeholder="e.g. City Care Hospital" /></label>
+            <label>Location<input value={experienceDraft.location} onChange={updateExperience('location')} placeholder="City, state" /></label>
+            <label>Start date<input required type="month" value={experienceDraft.startDate} onChange={updateExperience('startDate')} /></label>
+            {!experienceDraft.current && <label>End date<input required type="month" value={experienceDraft.endDate} onChange={updateExperience('endDate')} /></label>}
+            <label className="experience-current"><input type="checkbox" checked={experienceDraft.current} onChange={updateExperience('current')} /> I currently work here</label>
+            <label className="wide">Description<textarea rows="3" value={experienceDraft.description} onChange={updateExperience('description')} placeholder="Describe your responsibilities, specialties and achievements" /></label>
+          </div>
+          <div className="profile-form-actions"><button type="button" className="button button-outline" onClick={() => setExperienceFormOpen(false)}>Cancel</button><button type="submit" className="button button-primary">Save experience</button></div>
+        </form>}
+        <div className="profile-experience-list">{experiences.map(item => <article className="profile-entry" key={item.id}><span className="hospital-logo">✚</span><div><b>{item.role}</b><small>{item.organization}{item.location ? ` · ${item.location}` : ''}</small><small>{item.startDate}{item.current ? ' – Present' : item.endDate ? ` – ${item.endDate}` : ''}</small>{item.description && <p>{item.description}</p>}</div></article>)}</div>
+      </Panel>
+      <Panel title="Skills & expertise"><div className="tag-row">{skills.map(tag => <span className="skill-tag" key={tag}>{tag} <button type="button" aria-label={`Remove ${tag}`} onClick={() => setSkills(current => current.filter(item => item !== tag))}>×</button></span>)}<button type="button" className="add-skill" onClick={() => setSkillFormOpen(open => !open)}>{skillFormOpen ? 'Cancel' : '＋ Add skill'}</button></div>
+        {skillFormOpen && <form className="profile-skill-form" onSubmit={addSkill}><label htmlFor="profile-skill-input">Add a clinical skill</label><div><input id="profile-skill-input" autoFocus value={skillDraft} onChange={event => setSkillDraft(event.target.value)} placeholder="e.g. ECG interpretation" /><button className="button button-primary" type="submit" disabled={!skillDraft.trim()}>Add skill</button></div></form>}
+      </Panel>
+    </div><aside className="profile-side"><Panel title="Profile strength"><div className="strength-ring"><b>{user.completion || 64}%</b></div><p className="muted">You’re off to a good start. A few more details will help you stand out.</p><Progress value={user.completion || 64} /><div className="checklist-item done">✓ Add a professional photo</div><div className="checklist-item done">✓ Add your education</div><div className="checklist-item">○ Add your medical registration</div></Panel><Panel title="Credentials"><div className="credential-mini"><b>{values.registration}</b><small>Medical council registration</small><Badge tone="gold">Under review</Badge></div><button type="button" className="text-button" onClick={() => notify('Opening verification documents')}>Manage credentials →</button></Panel></aside></div>
+  </>
 }
 
 function VerificationScreen({ docs, setDocs, fileName, setFileName, notify }) {
@@ -408,11 +618,97 @@ function ManageJobs({ jobs, onNavigate, setJobs, notify }) {
   return <><PageHeading eyebrow="YOUR OPEN OPPORTUNITIES" title="Manage job posts." description="Keep your roles up to date and find the right clinicians for your team." action={<Button onClick={() => onNavigate('/employer/post-job')}>＋ Post a job</Button>} /><div className="stats-grid three"><Stat label="Active posts" value={jobs.filter(job => job.status === 'Active').length} /><Stat label="Total applicants" value="45" tone="blue" /><Stat label="Views this month" value="1,284" tone="purple" /></div><div className="screen-tabs">{['All jobs', 'Active', 'Paused', 'Closed'].map(item => <button key={item} className={tab === item ? 'active' : ''} onClick={() => setTab(item)}>{item}</button>)}</div><Panel title="Your openings" action={<label className="table-search">⌕ <input placeholder="Search your jobs" /></label>}><div className="table-wrap"><table><thead><tr><th>JOB TITLE</th><th>STATUS</th><th>APPLICANTS</th><th>VIEWS</th><th>POSTED</th><th>ACTIONS</th></tr></thead><tbody>{jobs.filter(job => tab === 'All jobs' || job.status === tab).map((job, index) => <tr key={job.id}><td><b>{job.title}</b><small className="table-sub">{job.city} · {job.salary}</small></td><td><Badge tone={job.status === 'Active' ? 'mint' : 'gold'}>{job.status}</Badge></td><td>{[18, 12, 9, 6][index % 4]}</td><td>{[342, 211, 186, 98][index % 4]}</td><td>{job.posted}</td><td><button className="table-action" onClick={() => onNavigate('/employer/applicants')}>Applicants →</button><button className="icon-button" onClick={() => toggle(job.id)}>{job.status === 'Active' ? 'Ⅱ' : '▶'}</button><button className="icon-button" onClick={() => notify(`Editing ${job.title}`)}>•••</button></td></tr>)}</tbody></table></div></Panel><div className="notice-banner"><b>Need a hand writing your next role?</b><span>Our hiring guide can help you reach the right people.</span><button className="text-button" onClick={() => notify('Hiring guide opened')}>Explore the guide →</button></div></>
 }
 
-function ApplicantsScreen({ selected, setSelected, notify }) {
-  const columns = ['New', 'Shortlisted', 'Interview', 'Offer']
+function ApplicantsScreen({ jobs, selected, setSelected, notify }) {
   const [items, setItems] = useState(candidates)
-  const move = (candidate, status) => setItems(current => current.map(person => person.name === candidate.name ? { ...person, status } : person))
-  return <><PageHeading eyebrow="CANDIDATE PIPELINE" title="Applicants." description="A thoughtful process helps every candidate put their best foot forward." action={<Button kind="outline">Export candidates ↓</Button>} /><div className="kanban-summary"><b>Senior Registrar – Internal Medicine</b><span>18 applicants · Posted 2 days ago</span><Button kind="soft">Change role⌄</Button></div><div className="kanban-board">{columns.map(column => <section className="kanban-column" key={column}><div className="kanban-column-head"><h3>{column}</h3><Badge tone={column === 'Interview' ? 'blue' : 'mint'}>{items.filter(person => person.status === column).length}</Badge><button onClick={() => notify(`Filter ${column} applicants`)}>•••</button></div>{items.filter(person => person.status === column).map(candidate => <article className="candidate-card" key={candidate.name} onClick={() => setSelected(candidate)}><div className="candidate-card-head"><Avatar name={candidate.name} color={candidate.color} /><button className="icon-button" onClick={event => { event.stopPropagation(); notify('Candidate options') }}>•••</button></div><h4>{candidate.name}</h4><p>{candidate.title}</p><div className="candidate-meta"><span>{candidate.exp}</span><Badge>{candidate.score} match</Badge></div><div className="tag-row"><span className="skill-tag">Clinical care</span><span className="skill-tag">Teamwork</span></div><div className="candidate-card-actions"><button onClick={event => { event.stopPropagation(); setSelected(candidate) }}>View profile</button><select aria-label={`Move ${candidate.name}`} value={candidate.status} onClick={event => event.stopPropagation()} onChange={event => move(candidate, event.target.value)}>{columns.map(stage => <option key={stage}>{stage}</option>)}</select></div></article>)}</section>)}</div>{selected && <div className="selected-candidate"><Avatar name={selected.name} color={selected.color} /><div><b>{selected.name}</b><small>{selected.title} · {selected.exp} experience</small></div><Button kind="outline" onClick={() => notify(`Resume opened for ${selected.name}`)}>View resume ↗</Button><Button onClick={() => notify(`Message sent to ${selected.name}`)}>Message candidate</Button><button className="icon-button" onClick={() => setSelected(null)}>×</button></div>}</>
+  const [query, setQuery] = useState('')
+  const [jobFilter, setJobFilter] = useState('all')
+  const [verifiedOnly, setVerifiedOnly] = useState(true)
+  const [view, setView] = useState('Kanban')
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(25)
+  const updateStage = (candidate, status) => {
+    setItems(current => current.map(person => person.name === candidate.name ? { ...person, status } : person))
+    setSelected(current => current?.name === candidate.name ? { ...current, status } : current)
+  }
+  const visibleApplicants = items.filter(person => {
+    const matchesText = `${person.name} ${person.title} ${person.specialty} ${person.location}`.toLowerCase().includes(query.toLowerCase())
+    const matchesJob = jobFilter === 'all' || person.appliedFor === jobFilter
+    return matchesText && matchesJob && (!verifiedOnly || person.verified)
+  })
+  const candidateCount = visibleApplicants.length
+  const pageCount = Math.max(1, Math.ceil(candidateCount / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const paginatedApplicants = visibleApplicants.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  const stages = applicantStages
+  const selectedJob = jobs.find(job => job.title === jobFilter)
+  const downloadCv = candidate => {
+    const cv = [
+      candidate.name,
+      candidate.title,
+      `${candidate.specialty} · ${candidate.location}`,
+      `Experience: ${candidate.exp}`,
+      `Applied for: ${candidate.appliedFor}`,
+      `Credential status: ${candidate.verified ? 'Verified' : 'Pending verification'}`,
+      `MedAxis match: ${candidate.score}`,
+      '',
+      'This is a demo CV summary generated for the MedAxis prototype.'
+    ].join('\n')
+    const url = URL.createObjectURL(new Blob([cv], { type: 'text/plain;charset=utf-8' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${candidate.name.replace(/[^a-z0-9]+/gi, '-')}-demo-cv.txt`
+    link.click()
+    URL.revokeObjectURL(url)
+    notify(`Demo CV downloaded for ${candidate.name}`)
+  }
+  const advanceCandidate = candidate => {
+    const index = stages.indexOf(candidate.status)
+    if (index < 0 || index >= stages.length - 2) return
+    updateStage(candidate, stages[index + 1])
+    notify(`${candidate.name} moved to ${stages[index + 1]}`)
+  }
+  const rejectCandidate = candidate => {
+    updateStage(candidate, 'Rejected')
+    notify(`${candidate.name} marked as rejected`)
+  }
+  return <>
+    <PageHeading eyebrow="CANDIDATE PIPELINE" title="Applicants." description={`${candidateCount} candidates · Review applicants for all your roles in one place.`} action={<Button kind="outline" onClick={() => notify('Applicant list exported in demo')}>Export candidates ↓</Button>} />
+    <div className="applicant-toolbar">
+      <label className="applicant-search"><span>⌕</span><input value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} placeholder="Search name, specialty..." /></label>
+      <select aria-label="Filter applicants by job post" className="applicant-job-filter" value={jobFilter} onChange={event => { setJobFilter(event.target.value); setPage(1) }}><option value="all">All job posts</option>{jobs.map(job => <option value={job.title} key={job.id}>{job.title}</option>)}</select>
+      <div className="applicant-view-switch" role="group" aria-label="Applicant view">{['Kanban', 'List'].map(option => <button type="button" className={view === option ? 'active' : ''} key={option} onClick={() => setView(option)}>{option}</button>)}</div>
+    </div>
+    <div className="applicant-filter-row"><label><input type="checkbox" checked={verifiedOnly} onChange={event => { setVerifiedOnly(event.target.checked); setPage(1) }} /> Show only credential-verified candidates</label><span>{selectedJob ? `Job post: ${selectedJob.title}` : 'Showing candidates across all job posts'}</span></div>
+    <div className={`applicant-workspace ${selected ? 'with-profile' : ''}`}>
+      <div className="applicant-results">
+        {view === 'Kanban'
+          ? <div className="applicant-kanban">{stages.map(stage => {
+            const stageCandidates = paginatedApplicants.filter(person => person.status === stage)
+            return <section className="applicant-stage" key={stage}><header><h3>{stage}</h3><span>{stageCandidates.length}</span></header><div className="applicant-stage-cards">{stageCandidates.map(candidate => <article className={`applicant-card ${selected?.name === candidate.name ? 'selected' : ''}`} key={candidate.name} onClick={() => setSelected(candidate)}><div className="applicant-card-heading"><Avatar name={candidate.name} color={candidate.color} /><div><b>{candidate.name}</b><small>{candidate.exp}</small></div></div><p>{candidate.specialty}</p><div className="applicant-card-badges"><Badge>{candidate.score}</Badge><Badge tone={candidate.verified ? 'mint' : 'gold'}>{candidate.verified ? '✓ Verified' : 'Unverified'}</Badge></div><select aria-label={`Move ${candidate.name} to stage`} value={candidate.status} onClick={event => event.stopPropagation()} onChange={event => updateStage(candidate, event.target.value)}>{stages.map(item => <option key={item}>{item}</option>)}</select></article>)}</div></section>
+          })}{candidateCount === 0 && <div className="applicant-empty">No applicants match these filters.</div>}</div>
+          : <div className="applicant-list panel"><div className="table-wrap"><table><thead><tr><th>CANDIDATE</th><th>APPLIED FOR</th><th>EXP</th><th>MATCH</th><th>STAGE</th><th>APPLIED</th><th /></tr></thead><tbody>{paginatedApplicants.map(candidate => <tr className={selected?.name === candidate.name ? 'selected-row' : ''} key={candidate.name} onClick={() => setSelected(candidate)}><td><div className="applicant-person"><Avatar name={candidate.name} color={candidate.color} /><span><b>{candidate.name}</b><small>{candidate.title} · {candidate.location}</small></span><Badge tone={candidate.verified ? 'mint' : 'gold'}>{candidate.verified ? '✓' : 'Unverified'}</Badge></div></td><td>{candidate.appliedFor}</td><td>{candidate.exp}</td><td><b className="applicant-match">{candidate.score}</b></td><td>{candidate.status}</td><td>{candidate.applied}</td><td><button className="button button-outline" onClick={event => { event.stopPropagation(); setSelected(candidate) }}>Open</button></td></tr>)}</tbody></table>{candidateCount === 0 && <div className="applicant-empty">No applicants match these filters.</div>}</div></div>}
+      </div>
+      {selected && <CandidateProfilePanel candidate={selected} stages={stages} onClose={() => setSelected(null)} onStage={status => { updateStage(selected, status); notify(`${selected.name} moved to ${status}`) }} onAdvance={() => advanceCandidate(selected)} onReject={() => rejectCandidate(selected)} onDownload={() => downloadCv(selected)} notify={notify} />}
+    </div>
+    <div className="applicant-pagination"><span>Showing {candidateCount ? (currentPage - 1) * pageSize + 1 : 0}–{Math.min(currentPage * pageSize, candidateCount)} of {candidateCount} candidates</span><label>Rows per page<select value={pageSize} onChange={event => { setPageSize(Number(event.target.value)); setPage(1) }}><option value={10}>10</option><option value={25}>25</option><option value={50}>50</option><option value={100}>100</option></select></label><div><button type="button" className="button button-outline" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button><span>Page {currentPage} of {pageCount}</span><button type="button" className="button button-outline" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)}>Next</button></div></div>
+  </>
+}
+
+function CandidateProfilePanel({ candidate, stages, onClose, onStage, onAdvance, onReject, onDownload, notify }) {
+  const nextStageIndex = stages.indexOf(candidate.status) + 1
+  const nextStage = stages[nextStageIndex]
+  return <aside className="candidate-profile-panel">
+    <header className="candidate-profile-header"><h2>Candidate profile</h2><Badge tone={candidate.verified ? 'mint' : 'gold'}>{candidate.verified ? '✓ VERIFIED' : 'PENDING'}</Badge><button type="button" className="icon-button" aria-label="Close candidate profile" onClick={onClose}>×</button></header>
+    <div className="candidate-profile-body">
+      <div className="candidate-profile-identity"><Avatar name={candidate.name} color={candidate.color} size="avatar-large" /><div><h3>{candidate.name}</h3><p>{candidate.title} · {candidate.exp}</p><strong>{candidate.specialty}</strong></div></div>
+      <div className="candidate-profile-stats"><div><small>AI match</small><b>{candidate.score}</b></div><div><small>Applied</small><b>{candidate.applied}</b></div></div>
+      <section className="candidate-profile-section"><span className="eyebrow">APPLIED FOR</span><p>{candidate.appliedFor} · {candidate.location}</p></section>
+      <section className="candidate-profile-section"><span className="eyebrow">CREDENTIALS</span><div className="candidate-credential"><span>PDF</span><div><b>{candidate.title} certificate</b><small>{candidate.verified ? 'Verified by MedAxis' : 'Awaiting verification'}</small></div><Badge tone={candidate.verified ? 'mint' : 'gold'}>{candidate.verified ? 'VERIFIED' : 'PENDING'}</Badge></div><div className="candidate-credential"><span>PDF</span><div><b>Council registration</b><small>{candidate.verified ? 'Active licence' : 'Not verified'}</small></div><Badge tone={candidate.verified ? 'mint' : 'gold'}>{candidate.verified ? 'VERIFIED' : 'PENDING'}</Badge></div><div className="candidate-highlight">Clinical skills and experience match this role.</div></section>
+      <section className="candidate-profile-section"><span className="eyebrow">MOVE TO STAGE</span><div className="candidate-stage-buttons">{stages.map(stage => <button type="button" className={`${candidate.status === stage ? 'active' : ''} ${stage === 'Rejected' ? 'rejected-stage' : ''}`} key={stage} onClick={() => onStage(stage)}>{stage}</button>)}</div><button type="button" className="button button-primary candidate-advance" disabled={!nextStage || candidate.status === 'Hired' || candidate.status === 'Rejected'} onClick={onAdvance}>→ Advance to next stage</button></section>
+      <div className="candidate-profile-actions"><Button kind="outline" onClick={() => notify(`Interview scheduling opened for ${candidate.name}`)}>▦ Schedule interview</Button><Button kind="outline" onClick={() => notify(`Message composer opened for ${candidate.name}`)}>▤ Message</Button><Button kind="outline" onClick={onDownload}>▤ Download CV</Button><Button kind="danger" onClick={onReject}>× Reject</Button></div>
+      <section className="candidate-profile-section candidate-screening-summary"><h3>Screening summary</h3><ul><li>✓ Specialty match: <b>{candidate.specialty}</b></li><li>✓ {candidate.exp} relevant experience</li><li>{candidate.verified ? '✓ Council licence verified' : '⚠ Council licence verification pending'}</li><li>✓ Applied {candidate.applied}</li><li>⚠ Review credentials and CV before making a decision</li></ul></section>
+    </div>
+  </aside>
 }
 
 function OffersScreen({ notify }) {
@@ -424,31 +720,33 @@ function OffersScreen({ notify }) {
 
 function PostJobScreen({ data, setData, onSubmit }) {
   const update = key => event => setData(current => ({ ...current, [key]: event.target.value }))
-  return <><PageHeading eyebrow="REACH GREAT CLINICAL TALENT" title="Post a job." description="A clear, thoughtful role description helps the right candidates see themselves on your team." action={<Badge>Draft saved locally</Badge>} /><form className="post-job-layout" onSubmit={onSubmit}><div className="post-job-main"><Panel title="The opportunity"><div className="form-grid"><label className="wide">Job title<input required value={data.title} onChange={update('title')} placeholder="e.g. Senior Registrar – General Medicine" /></label><label>Specialty<select value={data.specialty} onChange={update('specialty')}><option value="">Choose a specialty</option>{['General Medicine', 'Emergency Medicine', 'Cardiology', 'Critical Care', 'Nursing', 'Radiology'].map(x => <option key={x}>{x}</option>)}</select></label><label>Location<input value={data.city} onChange={update('city')} placeholder="Delhi NCR" /></label><label>Employment type<select><option>Full time</option><option>Part time</option><option>Contract</option></select></label><label>Salary range<input value={data.salary} onChange={update('salary')} placeholder="e.g. ₹80,000 – ₹1,20,000 / month" /></label><label className="wide">About the role<textarea rows="5" value={data.description} onChange={update('description')} placeholder="Describe the role, the care team and what a good day looks like..." /></label><label className="wide">What you’re looking for<textarea rows="4" placeholder="Qualifications, experience, skills and clinical interests..." /></label></div></Panel><Panel title="Help candidates discover this role"><div className="form-grid"><label>Experience level<select><option>Any experience level</option><option>Early career</option><option>Experienced</option></select></label><label>Open positions<input type="number" defaultValue="1" min="1" /></label><label className="wide">Skills & keywords<input placeholder="Add skills separated by commas" /></label></div></Panel></div><aside className="stack"><div className="panel publish-card"><span className="eyebrow">READY WHEN YOU ARE</span><h3>Good people are looking for good teams.</h3><p>Review your post before publishing. You can edit or pause it at any time.</p><div className="publish-fact"><span>Organization</span><b>{demoEmployer.name}</b></div><div className="publish-fact"><span>Visibility</span><b>Verified clinicians</b></div><Button type="submit">Publish job post →</Button><Button kind="outline" type="button">Save draft</Button></div><Panel title="Writing a great role"><div className="checklist-item done">✓ Use a clear, specific title</div><div className="checklist-item">○ Share your care team’s approach</div><div className="checklist-item">○ Include salary expectations</div><div className="checklist-item">○ Describe the first 90 days</div></Panel></aside></form></>
+  const specialties = jobSpecialtiesByCategory[data.category] || []
+  return <><PageHeading eyebrow="REACH GREAT CLINICAL TALENT" title="Post a job." description="A clear, thoughtful role description helps the right candidates see themselves on your team." action={<Badge>Draft saved locally</Badge>} /><form className="post-job-layout" onSubmit={onSubmit}><div className="post-job-main"><Panel title="The opportunity"><div className="form-grid"><label className="wide">Job title<input required value={data.title} onChange={update('title')} placeholder="e.g. Senior Registrar – General Medicine" /></label><label>Candidate category<select required value={data.category} onChange={event => setData(current => ({ ...current, category: event.target.value, specialty: '' }))}><option value="">Choose a category</option>{jobCategories.map(category => <option key={category}>{category}</option>)}</select></label><label>Specialty / role<select required disabled={!data.category} value={data.specialty} onChange={update('specialty')}><option value="">{data.category ? 'Choose a specialty or role' : 'Choose a category first'}</option>{specialties.map(specialty => <option key={specialty}>{specialty}</option>)}</select></label><label>Location<input value={data.city} onChange={update('city')} placeholder="Delhi NCR" /></label><label>Employment type<select><option>Full time</option><option>Part time</option><option>Contract</option></select></label><label>Salary range<input value={data.salary} onChange={update('salary')} placeholder="e.g. ₹80,000 – ₹1,20,000 / month" /></label><label className="wide">About the role<textarea rows="5" value={data.description} onChange={update('description')} placeholder="Describe the role, the care team and what a good day looks like..." /></label><label className="wide">What you’re looking for<textarea rows="4" placeholder="Qualifications, experience, skills and clinical interests..." /></label></div></Panel><Panel title="Help candidates discover this role"><div className="form-grid"><label>Experience level<select><option>Any experience level</option><option>Early career</option><option>Experienced</option></select></label><label>Open positions<input type="number" defaultValue="1" min="1" /></label><label className="wide">Skills & keywords<input placeholder="Add skills separated by commas" /></label></div></Panel></div><aside className="stack"><div className="panel publish-card"><span className="eyebrow">READY WHEN YOU ARE</span><h3>Good people are looking for good teams.</h3><p>Review your post before publishing. You can edit or pause it at any time.</p><div className="publish-fact"><span>Organization</span><b>{demoEmployer.name}</b></div><div className="publish-fact"><span>Visibility</span><b>Verified clinicians</b></div><Button type="submit">Publish job post →</Button><Button kind="outline" type="button">Save draft</Button></div><Panel title="Writing a great role"><div className="checklist-item done">✓ Use a clear, specific title</div><div className="checklist-item">○ Share your care team’s approach</div><div className="checklist-item">○ Include salary expectations</div><div className="checklist-item">○ Describe the first 90 days</div></Panel></aside></form></>
 }
 
 function CompanyScreen({ profile, setProfile, notify }) {
   const setField = key => event => setProfile(current => ({ ...current, [key]: event.target.value }))
-  const toggleItem = (key, value) => setProfile(current => ({
+  const activeBusinessDetails = profile.businessDetails?.[profile.businessCategory] || {}
+  const updateBusinessDetail = (key, value) => setProfile(current => ({
     ...current,
-    [key]: current[key].includes(value) ? current[key].filter(item => item !== value) : [...current[key], value]
+    businessDetails: { ...current.businessDetails, [current.businessCategory]: { ...(current.businessDetails?.[current.businessCategory] || {}), [key]: value } }
   }))
+  const toggleBusinessDetail = key => value => {
+    const selected = activeBusinessDetails[key] || []
+    updateBusinessDetail(key, selected.includes(value) ? selected.filter(item => item !== value) : [...selected, value])
+  }
   const categories = businessTypes.map(([name]) => name)
-  const certifications = ['Drug licence (Form 20 & 21)', 'GST', 'ISO 9001', 'NABH', 'NABL', 'Not available yet']
-  const hiringRoles = profile.businessCategory === 'Medical store'
-    ? medicalStoreRoles
-    : ['Doctors / consultants', 'Nurses / technicians', 'Medical officers', 'Pharmacists', 'Allied health professionals', 'Administration']
+  const categoryConfig = businessCategoryConfig[profile.businessCategory] || defaultBusinessCategoryConfig
   return <>
     <PageHeading eyebrow="YOUR ORGANIZATION ON MEDAXIS" title="Company profile." description="Manage the business details clinicians see when they discover your organization." action={<Button onClick={() => notify('Company profile updated')}>Save changes ✓</Button>} />
     <div className="company-layout"><div className="company-main">
-      <section className="company-cover"><span className="company-logo">{(profile.businessName || 'M').slice(0, 1).toUpperCase()}</span><div><Badge>✓ Employer profile</Badge><h2>{profile.businessName || 'Your organization'}</h2><p>{profile.organizationType || profile.businessCategory} · {profile.address || 'Add business address'}</p></div><Button kind="outline" onClick={() => notify('Previewing public profile')}>Preview profile ↗</Button></section>
+      <section className="company-cover"><span className="company-logo">{(profile.businessName || 'M').slice(0, 1).toUpperCase()}</span><div><Badge>✓ Employer profile</Badge><h2>{profile.businessName || 'Your organization'}</h2><p>{activeBusinessDetails.organizationType || profile.businessCategory} · {profile.address || 'Add business address'}</p></div><Button kind="outline" onClick={() => notify('Previewing public profile')}>Preview profile ↗</Button></section>
       <Panel title="Business details"><div className="form-grid">
         <label>Business category<select value={profile.businessCategory} onChange={setField('businessCategory')}>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
         <label>Business / organization name<input value={profile.businessName} onChange={setField('businessName')} /></label>
-        <label>Organization type<input value={profile.organizationType} onChange={setField('organizationType')} /></label>
-        <label>Staff count<select value={profile.staffCount} onChange={setField('staffCount')}>{['1 – 3 staff', '4 – 10 staff', '11 – 25 staff', '26 – 50 staff', '51 – 200 staff', '201 – 1,000 staff', '1,000+ staff', '1,000–5,000 employees', '5,000+ employees'].map(item => <option key={item}>{item}</option>)}</select></label>
+        <BusinessCategoryFields category={profile.businessCategory} values={activeBusinessDetails} onChange={updateBusinessDetail} />
+        <label>Organization size<select value={profile.staffCount} onChange={setField('staffCount')}>{['1 – 3 staff', '4 – 10 staff', '11 – 25 staff', '26 – 50 staff', '51 – 200 staff', '201 – 1,000 staff', '1,000+ staff', '1,000–5,000 employees', '5,000+ employees'].map(item => <option key={item}>{item}</option>)}</select></label>
         <label>Year established<input inputMode="numeric" maxLength="4" value={profile.establishedYear} onChange={setField('establishedYear')} /></label>
-        <label>Drug licence no. (Form 20 / 21)<input value={profile.drugLicense} onChange={setField('drugLicense')} /></label>
         <label>GSTIN<input value={profile.gstin} onChange={setField('gstin')} /></label>
         <label>Website<input type="url" value={profile.website} onChange={setField('website')} placeholder="https://" /></label>
         <label>Hiring contact person<input value={profile.hiringContact} onChange={setField('hiringContact')} /></label>
@@ -458,9 +756,9 @@ function CompanyScreen({ profile, setProfile, notify }) {
         <label className="wide">About your organization<textarea rows="4" value={profile.description} onChange={setField('description')} /></label>
       </div></Panel>
       <Panel title="Certifications & hiring">
-        <div className="company-choice-group"><b>Certifications / accreditation</b><div className="business-chip-list">{certifications.map(item => <button type="button" key={item} className={`business-chip ${profile.certifications.includes(item) ? 'selected' : ''}`} onClick={() => toggleItem('certifications', item)}>{item}</button>)}</div></div>
-        <div className="company-choice-group"><b>Roles you hire for</b><div className="business-chip-list">{hiringRoles.map(item => <button type="button" key={item} className={`business-chip ${profile.hiringRoles.includes(item) ? 'selected' : ''}`} onClick={() => toggleItem('hiringRoles', item)}>{item}</button>)}</div></div>
-        <label className="business-upload"><span>⇧</span><span><b>Supporting document</b><small>{profile.supportingDocument || 'Upload a licence, accreditation or hiring authorization'}</small></span><strong>{profile.supportingDocument ? 'REPLACE' : 'UPLOAD'}</strong><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={event => setProfile(current => ({ ...current, supportingDocument: event.target.files?.[0]?.name || current.supportingDocument }))} /></label>
+        <div className="company-choice-group"><b>Certifications / accreditation</b><div className="business-chip-list">{categoryConfig.certifications.map(item => <button type="button" key={item} className={`business-chip ${(activeBusinessDetails.certifications || []).includes(item) ? 'selected' : ''}`} onClick={toggleBusinessDetail('certifications')}>{item}</button>)}</div></div>
+        <div className="company-choice-group"><b>Roles you hire for</b><div className="business-chip-list">{categoryConfig.roles.map(item => <button type="button" key={item} className={`business-chip ${(activeBusinessDetails.hiringRoles || []).includes(item) ? 'selected' : ''}`} onClick={toggleBusinessDetail('hiringRoles')}>{item}</button>)}</div></div>
+        <label className="business-upload"><span>⇧</span><span><b>Supporting document</b><small>{profile.supportingDocument || categoryConfig.documentHelp || 'Upload relevant business registration, licence or accreditation documents'}</small></span><strong>{profile.supportingDocument ? 'REPLACE' : 'UPLOAD'}</strong><input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={event => setProfile(current => ({ ...current, supportingDocument: event.target.files?.[0]?.name || current.supportingDocument }))} /></label>
       </Panel>
       <Panel title="Careers & culture"><label className="field-label">What makes your team a great place to work?<textarea rows="4" value={profile.culture} onChange={setField('culture')} placeholder="Share your approach to learning, patient care and clinician wellbeing..." /></label></Panel>
     </div><aside className="stack"><Panel title="Trust & verification"><div className="verification-score"><span>✓</span><div><b>Business details added</b><small>Credentials are demo profile information</small></div></div><div className="checklist-item done">✓ Business category and organization details</div><div className="checklist-item done">✓ Hiring contact information</div><div className="checklist-item done">✓ Certifications and hiring roles</div></Panel><Panel title="Public profile strength"><div className="strength-ring"><b>86%</b></div><Progress value={86} /><p className="muted">Complete your organization details to help clinicians learn about your team.</p><Button kind="outline" onClick={() => notify('Choose a team photo')}>＋ Add a photo</Button></Panel></aside></div>
